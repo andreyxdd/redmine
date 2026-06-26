@@ -62,6 +62,7 @@ class ApplicationController < ActionController::Base
   end
 
   before_action :session_expiration, :user_setup, :check_if_login_required, :set_localization, :check_password_change, :check_twofa_activation
+  before_action :enforce_api_rate_limit, :if => :api_request?
   after_action :record_project_usage
 
   rescue_from ::Unauthorized, :with => :deny_access
@@ -722,6 +723,31 @@ class ApplicationController < ActionController::Base
 
   def api_request?
     %w(xml json).include? params[:format]
+  end
+
+  def enforce_api_rate_limit
+    return unless Setting.rest_api_enabled?
+    return unless Setting.api_rate_limit_enabled?
+
+    result = Redmine::ApiRateLimiter.check(
+      api_rate_limit_bucket_key,
+      :max => Setting.api_rate_limit_max.to_i,
+      :period => Setting.api_rate_limit_period.to_i
+    )
+    Redmine::ApiRateLimiter.apply_headers!(response, result)
+    unless result.allowed
+      head :too_many_requests
+      return false
+    end
+  end
+
+  def api_rate_limit_bucket_key
+    key = api_key_from_request
+    if key.present? && Token.find_token('api', key)
+      Redmine::ApiRateLimiter.bucket_key(key)
+    else
+      request.remote_ip
+    end
   end
 
   # Returns the API key present in the request

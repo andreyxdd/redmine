@@ -490,6 +490,10 @@ en:
   setting_issue_done_ratio_issue_status: Use the issue status
   setting_start_of_week: Start calendars on
   setting_rest_api_enabled: Enable REST web service
+  setting_api_rate_limit_enabled: Enable API rate limiting
+  setting_api_rate_limit_max: Maximum API requests per period
+  setting_api_rate_limit_period: API rate limit period (seconds)
+  label_api_rate_limiting: API rate limiting
   setting_cache_formatted_text: Cache formatted text
   setting_default_notification_option: Default notification option
   setting_commit_logtime_enabled: Enable time logging

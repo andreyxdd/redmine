@@ -333,6 +333,15 @@ start_of_week:
 rest_api_enabled:
   default: 0
   security_notifications: 1
+api_rate_limit_enabled:
+  default: 0
+  security_notifications: 1
+api_rate_limit_max:
+  format: int
+  default: 60
+api_rate_limit_period:
+  format: int
+  default: 60
 jsonp_enabled:
   default: 0
   security_notifications: 1

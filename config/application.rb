@@ -89,6 +89,9 @@ module RedmineApp
     # for more options (same options as config.cache_store).
     config.redmine_search_cache_store = :memory_store
 
+    # Shared cache for API rate limit counters (use mem_cache_store or redis_cache_store in production)
+    config.redmine_api_rate_limit_cache_store = :memory_store
+
     # Sets default plugin directory
     config.redmine_plugins_directory = 'plugins'
 

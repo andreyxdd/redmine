@@ -4,6 +4,13 @@
 <p><%= setting_check_box :rest_api_enabled %></p>
 
 <p><%= setting_check_box :jsonp_enabled %></p>
+
+<fieldset class="box tabular">
+  <legend><%= l(:label_api_rate_limiting) %></legend>
+  <p><%= setting_check_box :api_rate_limit_enabled %></p>
+  <p><%= setting_text_field :api_rate_limit_max, :size => 6 %></p>
+  <p><%= setting_text_field :api_rate_limit_period, :size => 6 %></p>
+</fieldset>
 </div>
 
 <%= submit_tag l(:button_save) %>
