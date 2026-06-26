@@ -1,0 +1,14 @@
+services:
+  test:
+    build: .
+    environment:
+      RAILS_ENV: test
+    command: ["./scripts/docker-test.sh"]
+
+  app:
+    build: .
+    environment:
+      RAILS_ENV: development
+    ports:
+      - "3000:3000"
+    command: ["./scripts/docker-app.sh"]

@@ -1,0 +1,6 @@
+.git
+.worktrees
+tmp/
+log/
+db/*.sqlite3
+node_modules/
